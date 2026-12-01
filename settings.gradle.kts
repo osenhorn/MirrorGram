@@ -1,0 +1,34 @@
+﻿pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+@Suppress("UnstableApiUsage")
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io") {
+            content {
+                includeGroup("com.github.tdlibx")
+            }
+        }
+        maven("https://mvn.mchv.eu/repository/mchv/") {
+            content {
+                includeGroup("it.tdlight")
+            }
+        }
+    }
+}
+
+rootProject.name = "MirrorGram"
+include(":shared")
+include(":desktop")
+include(":ui")
+

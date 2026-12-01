@@ -1,0 +1,144 @@
+﻿TeleDrive 1.6.0.exe : WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+No linha:1 caractere:1
++ & "C:\Nelson\Programacao\TeleDrive\desktop\build\compose\binaries\mai ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A term...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by 
+androidx.datastore.preferences.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Nelson/Programacao/TeleDrive/desktop/build/
+compose/binaries/main/app/TeleDrive%201.6.0/app/datastore-preferences-external-protobuf-1.2.1-80e72813e22e9695eaf82ff9c
+cb727e0.jar)
+WARNING: Please consider reporting this to the maintainers of class 
+androidx.datastore.preferences.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by androidx.sqlite.driver.bundled.NativeLibraryLoader in an 
+unnamed module (file:/C:/Nelson/Programacao/TeleDrive/desktop/build/compose/binaries/main/app/TeleDrive%201.6.0/app/sql
+ite-bundled-jvm-2.7.1-e7df4851327b8144a3c610982c93eae9.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+D/DriveSync: Starting initial mirror folder sync at <path>
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+W/DriveSync: Local copy missing for <file>, will try download: kotlin.io.NoSuchFileException: <path> The source file 
+doesn't exist.
+D/DesktopTelegramClient: Auth state AuthorizationStateWaitTdlibParameters gen=1/1
+D/DriveSync: Initial mirror folder sync completed: copied=0 enqueued=2006
+D/DesktopTelegramClient: Auth state AuthorizationStateReady gen=1/1
+D/DriveSync: Starting initial mirror folder sync at <path>
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/SyncRepository: Sync start chat=-1004488815177 incremental=true
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=99 next=3382706176
+D/SyncRepository: Sync page 99 documents
+D/SyncRepository: Sync done: +1 ~0 -0, 0 locked
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=99 next=3382706176
+D/DesktopTelegramClient: Page from=3382706176 messages=100 mapped=100 next=3198156800
+D/SyncRepository: Sync start chat=-1004488815177 incremental=false
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=99 next=3382706176
+D/SyncRepository: Sync page 99 documents
+D/DesktopTelegramClient: Page from=3382706176 messages=100 mapped=100 next=3198156800
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=3198156800 messages=100 mapped=100 next=3093299200
+D/SyncRepository: Sync page 100 documents
+W/DriveSync: Local copy missing for <file>, will try download: kotlin.io.NoSuchFileException: <path> The source file 
+doesn't exist.
+D/DesktopTelegramClient: Page from=3093299200 messages=100 mapped=100 next=2988441600
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2988441600 messages=100 mapped=100 next=2785017856
+D/SyncRepository: Sync page 100 documents
+D/DriveSync: Initial mirror folder sync completed: copied=0 enqueued=2006
+D/DesktopTelegramClient: Page from=2785017856 messages=100 mapped=100 next=2286944256
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2286944256 messages=100 mapped=100 next=2071986176
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2071986176 messages=100 mapped=100 next=1862270976
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1862270976 messages=100 mapped=100 next=1651507200
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1651507200 messages=100 mapped=100 next=1439694848
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1439694848 messages=100 mapped=100 next=1242562560
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1242562560 messages=100 mapped=100 next=1031798784
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1031798784 messages=100 mapped=100 next=809500672
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=809500672 messages=100 mapped=100 next=680525824
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=680525824 messages=100 mapped=100 next=575668224
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=575668224 messages=100 mapped=100 next=470810624
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=470810624 messages=100 mapped=100 next=335544320
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=335544320 messages=100 mapped=100 next=230686720
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=230686720 messages=100 mapped=100 next=125829120
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=125829120 messages=100 mapped=100 next=20971520
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=20971520 messages=19 mapped=18 next=1048576
+D/SyncRepository: Sync page 18 documents
+D/DesktopTelegramClient: Page from=1048576 messages=0 mapped=0 next=0
+D/SyncRepository: Sync page 0 documents
+D/SyncRepository: Sync done: +0 ~4 -0, 0 locked
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=99 next=3382706176
+D/DesktopTelegramClient: Page from=3382706176 messages=100 mapped=100 next=3198156800
+D/SyncRepository: Sync start chat=-1004488815177 incremental=false
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=99 next=3382706176
+D/SyncRepository: Sync page 99 documents
+D/DesktopTelegramClient: Page from=3382706176 messages=100 mapped=100 next=3198156800
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=3198156800 messages=100 mapped=100 next=3093299200
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=3093299200 messages=100 mapped=100 next=2988441600
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2988441600 messages=100 mapped=100 next=2785017856
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2785017856 messages=100 mapped=100 next=2286944256
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2286944256 messages=100 mapped=100 next=2071986176
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2071986176 messages=100 mapped=100 next=1862270976
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1862270976 messages=100 mapped=100 next=1651507200
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1651507200 messages=100 mapped=100 next=1439694848
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1439694848 messages=100 mapped=100 next=1242562560
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1242562560 messages=100 mapped=100 next=1031798784
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1031798784 messages=100 mapped=100 next=809500672
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=809500672 messages=100 mapped=100 next=680525824
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=680525824 messages=100 mapped=100 next=575668224
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=575668224 messages=100 mapped=100 next=470810624
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=470810624 messages=100 mapped=100 next=335544320
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=335544320 messages=100 mapped=100 next=230686720
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=230686720 messages=100 mapped=100 next=125829120
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=125829120 messages=100 mapped=100 next=20971520
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=20971520 messages=19 mapped=18 next=1048576
+D/SyncRepository: Sync page 18 documents
+D/DesktopTelegramClient: Page from=1048576 messages=0 mapped=0 next=0
+D/SyncRepository: Sync page 0 documents
+D/SyncRepository: Sync done: +0 ~4 -0, 0 locked

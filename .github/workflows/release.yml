@@ -1,0 +1,89 @@
+﻿name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit to build
+        required: true
+        default: master
+      attach_to_release:
+        description: Attach the Windows installer to a draft release for this version
+        type: boolean
+        default: true
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.read.outputs.name }}
+      tag: ${{ steps.read.outputs.tag }}
+      sha: ${{ steps.read.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Read version
+        id: read
+        run: |
+          name=$(grep -oP '^appVersion = "\K[^"]+' gradle/libs.versions.toml)
+          code=$(grep -oP '^appVersionCode = "\K[^"]+' gradle/libs.versions.toml)
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tag=v$name" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Version $name ($code) at $(git log -1 --oneline)"
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    needs: version
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Cache VLC natives
+        uses: actions/cache@v6
+        with:
+          path: desktop/build/vlc
+          key: vlc-natives-${{ hashFiles('desktop/build.gradle.kts') }}
+
+      - name: Package installer
+        run: ./gradlew :desktop:packageMsi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-release
+          path: desktop/build/compose/binaries/main/msi/*.msi
+          if-no-files-found: error
+
+  publish:
+    name: Publish release
+    if: always() && inputs.attach_to_release && needs.windows.result == 'success'
+    needs: [version, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ needs.version.outputs.tag }}
+          name: MirrorGram ${{ needs.version.outputs.tag }}
+          target_commitish: ${{ needs.version.outputs.sha }}
+          draft: true
+          files: artifacts/*.msi
+

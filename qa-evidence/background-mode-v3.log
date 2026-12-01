@@ -1,0 +1,95 @@
+﻿TeleDrive 1.6.0.exe : WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+No linha:1 caractere:100
++ ... -Seconds 3; & "C:\Nelson\Programacao\TeleDrive\desktop\build\compose\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A term...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by 
+androidx.datastore.preferences.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Nelson/Programacao/TeleDrive/desktop/build/
+compose/binaries/main/app/TeleDrive%201.6.0/app/datastore-preferences-external-protobuf-1.2.1-80e72813e22e9695eaf82ff9c
+cb727e0.jar)
+WARNING: Please consider reporting this to the maintainers of class 
+androidx.datastore.preferences.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by androidx.sqlite.driver.bundled.NativeLibraryLoader in an 
+unnamed module (file:/C:/Nelson/Programacao/TeleDrive/desktop/build/compose/binaries/main/app/TeleDrive%201.6.0/app/sql
+ite-bundled-jvm-2.7.1-e7df4851327b8144a3c610982c93eae9.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+D/DriveSync: Starting initial mirror folder sync at <path>
+D/DriveSync: Initial mirror folder sync completed: copied=1 enqueued=1
+D/DriveSync: Starting initial mirror folder sync at <path>
+W/VersionRepository: Could not copy the previous version
+W/ApplyDriveEvent: Edit held back: the original version could not be preserved
+W/DriveSync: Drive event failed: TelegramError
+D/DriveSync: Initial mirror folder sync completed: copied=1 enqueued=1
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+W/VersionRepository: Could not copy the previous version
+W/ApplyDriveEvent: Edit held back: the original version could not be preserved
+W/DriveSync: Drive event failed: TelegramError
+D/DesktopTelegramClient: Auth state AuthorizationStateWaitTdlibParameters gen=1/1
+D/DesktopTelegramClient: Auth state AuthorizationStateReady gen=1/1
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/SyncRepository: Sync start chat=-1004488815177 incremental=true
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=100 next=3386900480
+D/SyncRepository: Sync page 100 documents
+D/SyncRepository: Sync done: +3 ~0 -0, 0 locked
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/DesktopTelegramClient: Validating stored storage chat
+D/DesktopTelegramClient: Using drive 'TeleDrive Nelson_Ramos' #-1004488815177
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=100 next=3386900480
+D/DesktopTelegramClient: Page from=3386900480 messages=100 mapped=99 next=3202351104
+D/SyncRepository: Sync start chat=-1004488815177 incremental=false
+D/DesktopTelegramClient: Page from=0 messages=100 mapped=100 next=3386900480
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=3386900480 messages=100 mapped=99 next=3202351104
+D/SyncRepository: Sync page 99 documents
+D/DesktopTelegramClient: Page from=3202351104 messages=100 mapped=100 next=3097493504
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=3097493504 messages=100 mapped=100 next=2992635904
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2992635904 messages=100 mapped=100 next=2793406464
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2793406464 messages=100 mapped=100 next=2295332864
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2295332864 messages=100 mapped=100 next=2080374784
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=2080374784 messages=100 mapped=100 next=1870659584
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1870659584 messages=100 mapped=100 next=1659895808
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1659895808 messages=100 mapped=100 next=1448083456
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1448083456 messages=100 mapped=100 next=1248854016
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1248854016 messages=100 mapped=100 next=1040187392
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=1040187392 messages=100 mapped=100 next=817889280
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=817889280 messages=100 mapped=100 next=684720128
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=684720128 messages=100 mapped=100 next=579862528
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=579862528 messages=100 mapped=100 next=475004928
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=475004928 messages=100 mapped=100 next=339738624
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=339738624 messages=100 mapped=100 next=234881024
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=234881024 messages=100 mapped=100 next=130023424
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=130023424 messages=100 mapped=100 next=25165824
+D/SyncRepository: Sync page 100 documents
+D/DesktopTelegramClient: Page from=25165824 messages=23 mapped=22 next=1048576
+D/SyncRepository: Sync page 22 documents
+D/DesktopTelegramClient: Page from=1048576 messages=0 mapped=0 next=0
+D/SyncRepository: Sync page 0 documents
+D/SyncRepository: Sync done: +0 ~7 -0, 0 locked
+D/DriveSync: Reconciled 1 file(s) from the mirror folder

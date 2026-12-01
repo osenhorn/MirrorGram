@@ -1,0 +1,182 @@
+﻿import java.net.URI
+import java.util.UUID
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.compose.multiplatform)
+    id("org.jetbrains.compose.hot-reload")
+}
+
+kotlin {
+    jvmToolchain(17)
+}
+
+val appVersion = libs.versions.appVersion.get()
+val ciBuild = providers.gradleProperty("ciBuild").isPresent
+
+// Every release is a separate Windows product: distinct product/shortcut name and
+// a distinct WiX UpgradeCode. Without this, installing a new version replaces the
+// old one and deletes its data directory instead of installing side by side.
+val installName = if (ciBuild) "MirrorGram CI $appVersion" else "MirrorGram $appVersion"
+val windowsUpgradeUuid = UUID.nameUUIDFromBytes(
+    "com.drdisagree.mirrorgram.windows.$installName".toByteArray(Charsets.UTF_8)
+).toString()
+
+val generateBuildInfo = tasks.register("generateBuildInfo") {
+    description = "Generates BuildInfo.kt with the version from the version catalog"
+    group = "build"
+    val version = appVersion
+    val outDir = layout.buildDirectory.dir("generated/buildinfo")
+    inputs.property("version", version)
+    outputs.dir(outDir)
+    doLast {
+        val file = outDir.get().file("com/drdisagree/MirrorGram/desktop/BuildInfo.kt").asFile
+        file.parentFile.mkdirs()
+        val content = listOf(
+            "package com.drdisagree.MirrorGram.desktop",
+            "",
+            "object BuildInfo {",
+            "    const val VERSION = \"$version\"",
+            "}",
+            ""
+        )
+        file.writeText(content.joinToString(System.lineSeparator()))
+    }
+}
+
+kotlin.sourceSets.named("main") {
+    kotlin.srcDir(generateBuildInfo)
+}
+
+compose.resources {
+    packageOfResClass = "com.drdisagree.MirrorGram.desktop.resources"
+}
+
+dependencies {
+    implementation(project(":shared"))
+    implementation(project(":ui"))
+    implementation(compose.desktop.currentOs)
+    implementation(libs.cmp.components.resources)
+    implementation(libs.cmp.material3)
+    implementation(libs.kotlinx.coroutines.swing)
+    implementation(libs.coil.compose)
+    implementation(libs.telephoto.zoomable)
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
+    implementation(libs.koin.compose)
+    implementation(libs.jna.platform)
+    implementation(libs.vlcj)
+    implementation(libs.metadata.extractor)
+    testImplementation(libs.junit)
+    testImplementation(libs.koin.test)
+}
+
+// VLC is bundled only from the Windows win64 archive that the inline player loads.
+val vlcVersion = "3.0.21"
+val vlcZip = layout.buildDirectory.file("vlc/vlc-$vlcVersion-win64.zip")
+
+val downloadVlc = tasks.register("downloadVlc") {
+    description = "Downloads the VLC natives archive for bundling"
+    group = "build"
+    val zipFile = vlcZip
+    val archiveName = "vlc-$vlcVersion-win64.zip"
+    val attempts = 3
+    val connectTimeoutMs = 30_000
+    val readTimeoutMs = 120_000
+    val retryBackoffMs = 5_000L
+    val mirrors = listOf(
+        "https://download.videolan.org/pub/videolan/vlc/$vlcVersion/win64/$archiveName",
+        "https://get.videolan.org/vlc/$vlcVersion/win64/$archiveName"
+    )
+    outputs.file(zipFile)
+    doLast {
+        val target = zipFile.get().asFile
+        if (target.length() > 0) return@doLast
+        target.parentFile.mkdirs()
+
+        var lastFailure: Exception? = null
+        repeat(attempts) { attempt ->
+            for (mirror in mirrors) {
+                try {
+                    val connection = URI(mirror).toURL().openConnection().apply {
+                        connectTimeout = connectTimeoutMs
+                        readTimeout = readTimeoutMs
+                    }
+                    connection.getInputStream().use { input ->
+                        target.outputStream().use { output -> input.copyTo(output) }
+                    }
+                    if (target.length() > 0) return@doLast
+                } catch (e: Exception) {
+                    lastFailure = e
+                    logger.warn("VLC download from $mirror failed: ${e.message}")
+                    target.delete()
+                }
+            }
+            if (attempt < attempts - 1) {
+                Thread.sleep((attempt + 1) * retryBackoffMs)
+            }
+        }
+        throw GradleException("Could not download $archiveName from any mirror", lastFailure)
+    }
+}
+
+val prepareVlcNatives = tasks.register<Copy>("prepareVlcNatives") {
+    description = "Unpacks the VLC libraries the inline player loads"
+    group = "build"
+    dependsOn(downloadVlc)
+    from(zipTree(vlcZip)) {
+        include("vlc-$vlcVersion/libvlc.dll")
+        include("vlc-$vlcVersion/libvlccore.dll")
+        include("vlc-$vlcVersion/plugins/**")
+        exclude("vlc-$vlcVersion/plugins/gui/**")
+        exclude("vlc-$vlcVersion/plugins/lua/**")
+        eachFile { relativePath = RelativePath(true, *relativePath.segments.drop(1).toTypedArray()) }
+        includeEmptyDirs = false
+    }
+    into(layout.buildDirectory.dir("appResources/windows-x64/vlc"))
+}
+
+tasks.matching {
+    it.name in setOf("run", "hotRun", "packageMsi", "createDistributable") ||
+        it.name.startsWith("prepareAppResources")
+}.configureEach { dependsOn(prepareVlcNatives) }
+
+compose.desktop {
+    application {
+        mainClass = "com.drdisagree.MirrorGram.desktop.MainKt"
+        providers.gradleProperty("desktopJavaHome").orNull?.let { javaHome = it }
+
+        nativeDistributions {
+            targetFormats(TargetFormat.Msi)
+            appResourcesRootDir.set(layout.buildDirectory.dir("appResources"))
+            packageName = installName
+            // The release name is already in packageName; keep the jpackage version stable so the
+            // MSI file name is not "MirrorGram 1.6.0-1.6.0.msi".
+            packageVersion = "1.0.0"
+            description = "Private cloud storage on your own Telegram channel"
+            modules(
+                "java.instrument",
+                "jdk.accessibility",
+                "java.naming",
+                "java.sql",
+                "jdk.crypto.ec",
+                "jdk.httpserver",
+                "jdk.unsupported"
+            )
+            vendor = "DrDisagree"
+            licenseFile.set(rootProject.file("LICENSE"))
+
+            windows {
+                iconFile.set(project.file("icons/MirrorGram.ico"))
+                perUserInstall = true
+                menuGroup = installName
+                shortcut = true
+                dirChooser = true
+                upgradeUuid = windowsUpgradeUuid
+            }
+        }
+    }
+}
+
