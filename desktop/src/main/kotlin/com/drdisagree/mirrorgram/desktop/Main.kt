@@ -24,6 +24,10 @@ import com.drdisagree.MirrorGram.core.media.ThumbnailStore
 import com.drdisagree.MirrorGram.core.media.thumbnailCacheKey
 import com.drdisagree.MirrorGram.core.publish.PublishScheduler
 import com.drdisagree.MirrorGram.desktop.di.desktopModule
+import com.drdisagree.MirrorGram.desktop.headless.HeadlessMode
+import com.drdisagree.MirrorGram.desktop.headless.HeadlessOptions
+import com.drdisagree.MirrorGram.desktop.headless.HeadlessProvisioner
+import com.drdisagree.MirrorGram.desktop.headless.HeadlessWorker
 import com.drdisagree.MirrorGram.desktop.resources.Res
 import com.drdisagree.MirrorGram.desktop.resources.Res as DesktopRes
 import com.drdisagree.MirrorGram.desktop.resources.app_already_running
@@ -59,21 +63,57 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.core.context.startKoin
 import org.koin.java.KoinJavaComponent.getKoin
 
-fun main() {
+fun main(args: Array<String>) {
     SafeLog.verbose = true
+
+    val headless = try {
+        HeadlessOptions.parse(args)
+    } catch (e: IllegalArgumentException) {
+        System.err.println(e.message)
+        exitProcess(2)
+        null
+    }
+    headless?.dataDir?.let {
+        System.setProperty(HeadlessOptions.DATA_DIR_PROPERTY, it)
+    }
+    headless?.inbox?.let {
+        System.setProperty(HeadlessOptions.INBOX_PROPERTY, it)
+    }
+
     startKoin {
         modules(desktopModule)
     }
     val storagePaths = getKoin().get<AppStoragePaths>()
     if (!SingleInstanceLock(storagePaths.filesDir).acquire()) {
-        JOptionPane.showMessageDialog(
-            null,
-            runBlocking { getString(DesktopRes.string.app_already_running) },
-            runBlocking { getString(SharedRes.string.app_name) },
-            JOptionPane.INFORMATION_MESSAGE
-        )
+        if (headless == null) {
+            JOptionPane.showMessageDialog(
+                null,
+                runBlocking { getString(DesktopRes.string.app_already_running) },
+                runBlocking { getString(SharedRes.string.app_name) },
+                JOptionPane.INFORMATION_MESSAGE
+            )
+        } else {
+            System.err.println("Another MirrorGram instance is using this data directory")
+        }
         exitProcess(0)
     }
+
+    if (headless != null) {
+        try {
+            runBlocking {
+                when (headless.mode) {
+                    HeadlessMode.PROVISION -> HeadlessProvisioner.run(headless, getKoin())
+                    HeadlessMode.WATCH, HeadlessMode.ONCE -> HeadlessWorker.run(headless, getKoin())
+                }
+            }
+        } catch (e: Exception) {
+            SafeLog.e("Main", "Headless mode failed", e)
+            System.err.println("MirrorGram headless failed: ${e.message}")
+            exitProcess(1)
+        }
+        exitProcess(0)
+    }
+
     val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     getKoin().get<DebugLogController>().start(backgroundScope, alwaysVerbose = true)
     backgroundScope.launch {

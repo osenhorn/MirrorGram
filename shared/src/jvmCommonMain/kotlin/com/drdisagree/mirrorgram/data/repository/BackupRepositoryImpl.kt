@@ -264,13 +264,17 @@ class BackupRepositoryImpl(
     }
 
     private fun relativeToStorageRoot(absolutePath: String): String {
-        val normalized = absolutePath.trimEnd('/')
-        val primary = storagePaths.externalStorageRoot?.absolutePath?.trimEnd('/')
+        // File.absolutePath uses the platform separator; the remote folder tree always uses '/'.
+        val normalized = absolutePath.trimEnd('/', '\\').replace('\\', '/')
+        val primary = storagePaths.externalStorageRoot?.absolutePath
+            ?.trimEnd('/', '\\')?.replace('\\', '/')
         if (primary != null) {
-            if (normalized == primary) return ""
-            if (normalized.startsWith("$primary/")) return normalized.removePrefix("$primary/")
+            if (normalized.equals(primary, ignoreCase = true)) return ""
+            if (normalized.startsWith("$primary/", ignoreCase = true)) {
+                return normalized.substring(primary.length + 1)
+            }
         }
-        if (normalized.startsWith(VOLUME_MOUNT_ROOT)) {
+        if (normalized.startsWith(VOLUME_MOUNT_ROOT, ignoreCase = true)) {
             val rest = normalized.removePrefix(VOLUME_MOUNT_ROOT)
             val separator = rest.indexOf('/')
             return if (separator >= 0) rest.substring(separator + 1) else ""

@@ -26,7 +26,7 @@ Guarda tus archivos en un canal privado de Telegram de tu propia cuenta.
 - **Instalación**: [Windows](#windows) · [Instalación paralela](#instalación-paralela)
 - [Requisitos](#requisitos) · [Primeros pasos](#primeros-pasos) · [Empaquetado](#empaquetado)
 - [Incorporar archivos existentes](#incorporar-archivos-existentes) · [Buenas prácticas](#buenas-prácticas)
-- [Arquitectura](#arquitectura) · [Modelo de seguridad](#modelo-de-seguridad) · [Pruebas](#pruebas)
+- [Arquitectura](#arquitectura) · [Modelo de seguridad](#modelo-de-seguridad) · [Cargador sin interfaz](#cargador-sin-interfaz) · [Pruebas](#pruebas)
 - [Contribuir](#contribuir) · [Licencia](#licencia)
 
 ---
@@ -166,6 +166,10 @@ Alguien que lea el canal sin tu clave solo ve el recuento de archivos, tamaños 
 - Telegram no puede renombrar un documento dentro de un mensaje enviado, así que un renombrado actualiza el manifiesto del pie de foto, que es lo que lee una reconstrucción.
 - TDLib no puede reanudar una subida simple, así que pausar una que quepa en un mensaje la reinicia. Una subida partida reanuda en la última parte completada, y las descargas siempre reanudan.
 - Como las versiones se instalan en paralelo, volver a acceder tras actualizar es normal: credenciales y estado local son por versión, mientras tus archivos siguen en Telegram.
+
+## Cargador sin interfaz
+
+En servidores sin supervisión, `MirrorGram.exe` puede ejecutarse sin ventana como servicio de Windows. Vigila una carpeta de entrada, usa el mismo motor de backup que la interfaz y sube los archivos a Telegram en segundo plano, sobreviviendo a cierres de sesión y reinicios. Consulta [docs/HEADLESS.md](docs/HEADLESS.md) y los scripts en `scripts/headless/`.
 
 ## Pruebas
 

@@ -1,0 +1,28 @@
+<!--
+  Optional WinSW wrapper. Use it instead of sc.exe when you want automatic restart, rotated logs
+  and a versionable service definition.
+
+  1. Download WinSW-x64.exe from https://github.com/winsw/winsw/releases
+  2. Copy it beside this file and rename it to MirrorGramWorker.exe
+  3. Replace the paths below with the installed MirrorGram executable and your spool
+  4. Run: .\MirrorGramWorker.exe install
+          .\MirrorGramWorker.exe start
+-->
+<service>
+  <id>MirrorGramWorker</id>
+  <name>MirrorGram Upload Worker</name>
+  <description>Headless uploader for the MirrorGram inbox ( Telegram drive backup )</description>
+
+  <env name="MIRRORGRAM_DATA_DIR" value="C:\ProgramData\MirrorGram\worker"/>
+
+  <executable>C:\Program Files\MirrorGram 1.0.1\MirrorGram.exe</executable>
+  <arguments>--headless --inbox "C:\MirrorGramDrive" --watch</arguments>
+
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+
+  <onfailure action="restart" delay="10 sec"/>
+  <onfailure action="restart" delay="60 sec"/>
+</service>

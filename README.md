@@ -26,7 +26,7 @@ Back up and browse your files using a private Telegram channel as storage.
 - **Install**: [Windows](#windows) · [Installing side by side](#installing-side-by-side)
 - [Requirements](#requirements) · [Getting started](#getting-started) · [Packaging the app]
 - [Bringing existing files in](#bringing-existing-files-in) · [Good to know](#good-to-know)
-- [Architecture](#architecture) · [Security model](#security-model) · [Testing](#testing)
+- [Architecture](#architecture) · [Security model](#security-model) · [Headless uploader](#headless-uploader) · [Testing](#testing)
 - [Contributing](#contributing) · [License](#license)
 
 ---
@@ -166,6 +166,10 @@ Someone who reads the channel without your key learns only the file count, sizes
 - Telegram cannot rename a document inside a sent message, so a rename updates the caption manifest, which is what a rebuild reads.
 - TDLib cannot resume a single upload, so pausing one that fits in one message restarts it. A split upload resumes at the last completed part, and downloads always resume.
 - Because versions install side by side, signing in again after upgrading is expected: credentials and local state are per-version, while your files stay in Telegram.
+
+## Headless uploader
+
+For unattended servers, `MirrorGram.exe` can run without a window as a Windows Service. It watches a spool folder, calls the same backup engine as the UI and uploads to Telegram in the background, surviving logoff and reboot. See [docs/HEADLESS.md](docs/HEADLESS.md) and the scripts in `scripts/headless/`.
 
 ## Testing
 
