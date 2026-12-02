@@ -32,6 +32,7 @@ import com.drdisagree.MirrorGram.core.proxy.ProxyProbe
 import com.drdisagree.MirrorGram.core.publish.PublishOutboxDrainer
 import com.drdisagree.MirrorGram.core.publish.PublishScheduler
 import com.drdisagree.MirrorGram.core.security.AppLockManager
+import com.drdisagree.MirrorGram.core.service.UnattendedServiceManager
 import com.drdisagree.MirrorGram.core.telegram.DesktopTelegramClient
 import com.drdisagree.MirrorGram.core.telegram.TdlibDatabaseKeyProvider
 import com.drdisagree.MirrorGram.core.telegram.TelegramClient
@@ -84,6 +85,7 @@ import com.drdisagree.MirrorGram.desktop.media.NoopThumbnailMemoryCache
 import com.drdisagree.MirrorGram.desktop.network.DesktopNetworkMonitor
 import com.drdisagree.MirrorGram.desktop.permissions.DesktopPermissionChecker
 import com.drdisagree.MirrorGram.desktop.power.DesktopPowerMonitor
+import com.drdisagree.MirrorGram.desktop.service.WindowsUnattendedServiceManager
 import com.drdisagree.MirrorGram.desktop.publish.DesktopPublishScheduler
 import com.drdisagree.MirrorGram.desktop.transfer.DesktopBackupResumeScheduler
 import com.drdisagree.MirrorGram.desktop.transfer.DesktopDamagedUploadNotifier
@@ -151,6 +153,7 @@ val desktopModule = module {
     singleOf(::DesktopMaintenanceScheduler) bind MaintenanceScheduler::class
     singleOf(::DesktopLocalDataWiper) bind LocalDataWiper::class
     singleOf(::DesktopPublishScheduler) bind PublishScheduler::class
+    singleOf(::WindowsUnattendedServiceManager) bind UnattendedServiceManager::class
     single<TelegramClient> {
         DesktopTelegramClient(get(), get(), get(), BuildInfo.VERSION)
     }

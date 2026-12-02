@@ -291,6 +291,7 @@ fun SettingsSectionScreen(
                     viewModel = viewModel,
                     onOpenProxy = onOpenProxy
                 )
+                SettingsSectionType.UNATTENDED -> UnattendedSection(state, viewModel)
                 SettingsSectionType.ABOUT -> AboutSection(state, viewModel)
             }
             Spacer(Modifier.height(24.dp + padding.calculateBottomPadding()))

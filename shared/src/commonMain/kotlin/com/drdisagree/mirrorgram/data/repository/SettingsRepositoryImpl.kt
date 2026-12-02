@@ -9,6 +9,7 @@ import com.drdisagree.MirrorGram.core.telegram.TelegramCredentials
 import com.drdisagree.MirrorGram.data.local.preferences.PreferenceKeys
 import com.drdisagree.MirrorGram.domain.model.AppLanguage
 import com.drdisagree.MirrorGram.domain.model.FileSortField
+import com.drdisagree.MirrorGram.domain.model.UnattendedMode
 import com.drdisagree.MirrorGram.domain.model.UserPreferences
 import com.drdisagree.MirrorGram.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
@@ -71,6 +72,10 @@ class SettingsRepositoryImpl(
             onboardingComplete = this[PreferenceKeys.ONBOARDING_COMPLETE]
                 ?: defaults.onboardingComplete,
             storageChatId = this[PreferenceKeys.STORAGE_CHAT_ID],
+            unattendedMode = enumOrDefault(
+                this[PreferenceKeys.UNATTENDED_MODE],
+                defaults.unattendedMode
+            ),
             autoBackupEnabled = this[PreferenceKeys.AUTO_BACKUP_ENABLED]
                 ?: defaults.autoBackupEnabled,
             instantBackupEnabled = this[PreferenceKeys.INSTANT_BACKUP_ENABLED]
@@ -174,6 +179,7 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.ONBOARDING_COMPLETE] = prefs.onboardingComplete
         prefs.storageChatId?.let { this[PreferenceKeys.STORAGE_CHAT_ID] = it }
             ?: remove(PreferenceKeys.STORAGE_CHAT_ID)
+        this[PreferenceKeys.UNATTENDED_MODE] = prefs.unattendedMode.name
         this[PreferenceKeys.AUTO_BACKUP_ENABLED] = prefs.autoBackupEnabled
         this[PreferenceKeys.INSTANT_BACKUP_ENABLED] = prefs.instantBackupEnabled
         this[PreferenceKeys.BACKUP_FOLDERS] = prefs.backupFolders

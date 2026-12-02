@@ -3,6 +3,7 @@
 data class UserPreferences(
     val onboardingComplete: Boolean = false,
     val storageChatId: Long? = null,
+    val unattendedMode: UnattendedMode = UnattendedMode.DESKTOP,
 
     val autoBackupEnabled: Boolean = false,
     val instantBackupEnabled: Boolean = true,

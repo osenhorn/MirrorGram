@@ -138,10 +138,18 @@ val prepareVlcNatives = tasks.register<Copy>("prepareVlcNatives") {
     into(layout.buildDirectory.dir("appResources/windows-x64/vlc"))
 }
 
+// Ship the headless service scripts inside the MSI so no download from the repository is needed.
+val prepareHeadlessScripts = tasks.register<Copy>("prepareHeadlessScripts") {
+    description = "Bundles the optional service scripts into the installed application"
+    group = "build"
+    from(rootProject.file("scripts/headless"))
+    into(layout.buildDirectory.dir("appResources/windows-x64/scripts/headless"))
+}
+
 tasks.matching {
     it.name in setOf("run", "hotRun", "packageMsi", "createDistributable") ||
         it.name.startsWith("prepareAppResources")
-}.configureEach { dependsOn(prepareVlcNatives) }
+}.configureEach { dependsOn(prepareVlcNatives, prepareHeadlessScripts) }
 
 compose.desktop {
     application {

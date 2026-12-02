@@ -626,6 +626,31 @@
     <string name="settings_section_security_title">Security</string>
     <string name="settings_section_storage_subtitle">Cache, trash auto-clear</string>
     <string name="settings_section_storage_title">Storage</string>
+    <string name="settings_section_unattended_subtitle">Run as a background service</string>
+    <string name="settings_section_unattended_title">Unattended service</string>
+
+    <string name="settings_unattended_mode_title">Operation mode</string>
+    <string name="settings_unattended_mode_desktop">Desktop app</string>
+    <string name="settings_unattended_mode_service">Background service (unattended)</string>
+    <string name="settings_unattended_status">Service</string>
+    <string name="settings_unattended_installed">Installed and running</string>
+    <string name="settings_unattended_stopped">Installed, stopped</string>
+    <string name="settings_unattended_not_installed">Not installed</string>
+    <string name="settings_unattended_elevated">Running as administrator</string>
+    <string name="settings_unattended_elevated_label">Running as administrator</string>
+    <string name="settings_unattended_data_dir">Service data folder</string>
+    <string name="settings_unattended_not_elevated">Standard privileges</string>
+    <string name="settings_unattended_spool">Folder for the backup script</string>
+    <string name="settings_unattended_account">Service account</string>
+    <string name="settings_unattended_password">Service account password</string>
+    <string name="settings_unattended_install">Install service</string>
+    <string name="settings_unattended_signin">Sign in to Telegram as the service account</string>
+    <string name="settings_unattended_start">Start service</string>
+    <string name="settings_unattended_stop">Stop service</string>
+    <string name="settings_unattended_uninstall">Uninstall service</string>
+    <string name="settings_unattended_open_scripts">Open scripts folder</string>
+    <string name="settings_unattended_hint">Point your backup script at the folder above. Write to a .part file first, then rename it atomically. The service uploads to Telegram after logoff and reboot.</string>
+    <string name="settings_unattended_not_supported">This option is only available on Windows.</string>
 
     <!-- Settings: account -->
     <string name="settings_files_stay_telegram_channel">Your files stay in the Telegram channel. This device drops its index, thumbnails and caches, and rebuilds them when you sign in again.</string>

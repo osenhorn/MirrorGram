@@ -7,6 +7,9 @@ import com.drdisagree.MirrorGram.core.files.DeleteConsentRequest
 import com.drdisagree.MirrorGram.core.logging.DebugLogRecorder
 import com.drdisagree.MirrorGram.core.permissions.PermissionChecker
 import com.drdisagree.MirrorGram.core.security.AppLockManager
+import com.drdisagree.MirrorGram.core.service.UnattendedActionResult
+import com.drdisagree.MirrorGram.core.service.UnattendedServiceManager
+import com.drdisagree.MirrorGram.core.service.UnattendedServiceStatus
 import com.drdisagree.MirrorGram.core.telegram.TelegramClient
 import com.drdisagree.MirrorGram.core.telegram.TelegramUser
 import com.drdisagree.MirrorGram.core.transfer.MaintenanceScheduler
@@ -14,6 +17,7 @@ import com.drdisagree.MirrorGram.core.transfer.TransferScheduler
 import com.drdisagree.MirrorGram.core.update.UpdateChecker
 import com.drdisagree.MirrorGram.data.repository.LocalDataWiper
 import com.drdisagree.MirrorGram.domain.model.BackupTrigger
+import com.drdisagree.MirrorGram.domain.model.UnattendedMode
 import com.drdisagree.MirrorGram.domain.model.UserPreferences
 import com.drdisagree.MirrorGram.domain.repository.BackupRepository
 import com.drdisagree.MirrorGram.domain.repository.CacheRepository
@@ -75,8 +79,12 @@ class SettingsViewModel(
     private val transferScheduler: TransferScheduler,
     val permissionChecker: PermissionChecker,
     private val updateChecker: UpdateChecker,
-    private val debugLogRecorder: DebugLogRecorder
+    private val debugLogRecorder: DebugLogRecorder,
+    private val unattendedService: UnattendedServiceManager
 ) : ViewModel() {
+
+    private val _serviceStatus = MutableStateFlow<UnattendedServiceStatus?>(null)
+    val serviceStatus: StateFlow<UnattendedServiceStatus?> = _serviceStatus.asStateFlow()
 
     private val user = MutableStateFlow<TelegramUser?>(null)
 
@@ -110,6 +118,7 @@ class SettingsViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
     init {
+        refreshServiceStatus()
         viewModelScope.launch {
             cacheRepository.refreshStats()
             when (val result = telegramAuthRepository.getCurrentUser()) {
@@ -117,6 +126,62 @@ class SettingsViewModel(
                 is AppResult.Failure -> Unit
             }
         }
+    }
+
+    fun refreshServiceStatus() {
+        _serviceStatus.value = unattendedService.status()
+    }
+
+    fun setUnattendedMode(mode: UnattendedMode) {
+        viewModelScope.launch {
+            settingsRepository.update { it.copy(unattendedMode = mode) }
+            refreshServiceStatus()
+        }
+    }
+
+    fun installService(account: String, password: CharArray, spool: String, dataDir: String) {
+        viewModelScope.launch {
+            report(unattendedService.requestInstall(account, password, spool, dataDir))
+            delayAfterElevation()
+        }
+    }
+
+    fun startService() {
+        viewModelScope.launch {
+            report(unattendedService.start())
+            delayAfterElevation()
+        }
+    }
+
+    fun stopService() {
+        viewModelScope.launch {
+            report(unattendedService.stop())
+            delayAfterElevation()
+        }
+    }
+
+    fun uninstallService() {
+        viewModelScope.launch {
+            report(unattendedService.uninstall())
+            delayAfterElevation()
+        }
+    }
+
+    fun configureServiceSignIn(password: CharArray) {
+        viewModelScope.launch { report(unattendedService.requestTelegramSignIn(password)) }
+    }
+
+    fun openScriptsFolder() {
+        viewModelScope.launch { report(unattendedService.openScriptsFolder()) }
+    }
+
+    private suspend fun delayAfterElevation() {
+        kotlinx.coroutines.delay(1_500)
+        refreshServiceStatus()
+    }
+
+    private fun report(result: UnattendedActionResult) {
+        _messages.tryEmit(UiText.Plain(result.message))
     }
 
     fun update(transform: (UserPreferences) -> UserPreferences) {

@@ -4,6 +4,7 @@ import org.jetbrains.compose.resources.StringResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
@@ -34,6 +35,8 @@ import com.drdisagree.MirrorGram.resources.settings_section_security_subtitle
 import com.drdisagree.MirrorGram.resources.settings_section_security_title
 import com.drdisagree.MirrorGram.resources.settings_section_storage_subtitle
 import com.drdisagree.MirrorGram.resources.settings_section_storage_title
+import com.drdisagree.MirrorGram.resources.settings_section_unattended_subtitle
+import com.drdisagree.MirrorGram.resources.settings_section_unattended_title
 
 enum class SettingsSectionType(
     val titleRes: StringResource,
@@ -84,6 +87,11 @@ enum class SettingsSectionType(
         Res.string.settings_section_advanced_title,
         Res.string.settings_section_advanced_subtitle,
         Icons.Filled.Tune
+    ),
+    UNATTENDED(
+        Res.string.settings_section_unattended_title,
+        Res.string.settings_section_unattended_subtitle,
+        Icons.Filled.Computer
     ),
     ABOUT(
         Res.string.settings_section_about_title,

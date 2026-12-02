@@ -24,6 +24,7 @@ import com.drdisagree.MirrorGram.core.media.ThumbnailStore
 import com.drdisagree.MirrorGram.core.media.thumbnailCacheKey
 import com.drdisagree.MirrorGram.core.publish.PublishScheduler
 import com.drdisagree.MirrorGram.desktop.di.desktopModule
+import com.drdisagree.MirrorGram.desktop.service.WindowsUnattendedServiceManager
 import com.drdisagree.MirrorGram.desktop.headless.HeadlessMode
 import com.drdisagree.MirrorGram.desktop.headless.HeadlessOptions
 import com.drdisagree.MirrorGram.desktop.headless.HeadlessProvisioner
@@ -65,6 +66,28 @@ import org.koin.java.KoinJavaComponent.getKoin
 
 fun main(args: Array<String>) {
     SafeLog.verbose = true
+
+    val serviceCommand = args.firstOrNull {
+        it in setOf(
+            "--apply-service-install", "--service-start", "--service-stop", "--service-uninstall",
+            "--print-service-status"
+        )
+    }
+    if (serviceCommand != null) {
+        startKoin { modules(desktopModule) }
+        val manager = getKoin().get<WindowsUnattendedServiceManager>()
+        if (serviceCommand == "--print-service-status") {
+            println(manager.status())
+            exitProcess(0)
+        }
+        val result = if (serviceCommand == "--apply-service-install") {
+            manager.applyRequestFile()
+        } else {
+            manager.applySimpleCommand(serviceCommand)
+        }
+        println(result.message)
+        exitProcess(if (result.success) 0 else 1)
+    }
 
     val headless = try {
         HeadlessOptions.parse(args)

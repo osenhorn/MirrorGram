@@ -17,6 +17,8 @@ interface PlatformCapabilities {
     val supportsDynamicColor: Boolean
 
     val usesPointerSelection: Boolean
+
+    val supportsUnattendedService: Boolean get() = false
 }
 
 val LocalPlatformCapabilities = staticCompositionLocalOf<PlatformCapabilities> {

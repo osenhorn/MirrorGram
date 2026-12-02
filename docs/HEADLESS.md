@@ -3,6 +3,27 @@
 Use this when a separate backup script produces files and needs them uploaded to a Telegram
 drive **after logoff** and **after a reboot**, with no interactive user logged in.
 
+## Gerenciar pelo aplicativo (recomendado)
+
+No Windows, abra **Configurações → Unattended service** e escolha:
+
+- **Desktop app** — modo normal, sem serviço.
+- **Background service (unattended)** — modo deste documento.
+
+A tela mostra o status do serviço, o caminho que o script de backup deve usar e oferece os botões:
+
+| Botão | Ação |
+|---|---|
+| Install service | Cria a conta local, pastas, junction, ACLs e o serviço; pede elevação via UAC |
+| Sign in to Telegram as the service account | Cifra `api_hash` e sessão sob a conta de serviço |
+| Start / Stop / Uninstall | Controla o serviço |
+| Open scripts folder | Abre os scripts incluídos no MSI |
+
+A senha da conta de serviço é usada apenas no momento da instalação/login e nunca é gravada nas
+preferências. Os scripts `install-worker.ps1` e `provision-worker.ps1` continuam disponíveis como
+método alternativo (administração remota sem interface) e **já vêm dentro do instalador**, em
+`app/resources/scripts/headless/`.
+
 ## Why a service instead of a mapped drive
 
 A Windows mapped drive (`net use`, `subst`) belongs to a logon session. It disappears on logoff,

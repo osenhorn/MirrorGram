@@ -78,6 +78,9 @@ fun SettingsScreen(
             val hiddenSections = buildSet {
                 if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
                 if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
+                if (!capabilities.supportsUnattendedService) {
+                    add(SettingsSectionType.UNATTENDED)
+                }
             }
             SettingsGroup {
                 SettingsSectionType.entries.filterNot { it in hiddenSections }.forEach { section ->

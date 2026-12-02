@@ -17,5 +17,7 @@ class DesktopPlatformCapabilities : PlatformCapabilities {
     override val supportsDynamicColor: Boolean = false
 
     override val usesPointerSelection: Boolean = true
+
+    override val supportsUnattendedService: Boolean = true
 }
 
